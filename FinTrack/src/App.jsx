@@ -1,13 +1,11 @@
-import { useState } from 'react'
-import './App.css'
+import { useState } from 'react';
+import { Home } from './pages/Home';
 
 function App() {
 
   return (
     <>
-      <h1>Mis gastos</h1>
-      <button>Nuevo gasto</button>
-
+      <Home />
     </>
   )
 }
