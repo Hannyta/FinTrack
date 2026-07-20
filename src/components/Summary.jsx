@@ -1,7 +1,4 @@
-import { TransactionList } from './TransactionList';
-import { Button } from './Button';
-
-export const Summary = ({transactions}) => {
+export const Summary = ({transactions = []}) => {
 
   const total = transactions.reduce((acc, transaction) => acc + transaction.amount, 0);
 
@@ -19,9 +16,6 @@ export const Summary = ({transactions}) => {
               <p className="gastos">Gastos: ${gastos.toLocaleString('es-ES')}</p>
             </div>
 
-          <Button/>
-
-      <TransactionList/>
     </div>
   )
 }
