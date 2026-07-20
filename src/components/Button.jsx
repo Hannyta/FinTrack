@@ -1,5 +1,11 @@
-export const Button = () => {
+export const Button = ({onClick, children, text, type = 'button'}) => {
   return (
-    <button className="btn">Nuevo gasto</button>
+    <button 
+      className="btn" 
+      onClick={onClick}
+      type={type}
+    >
+      {text || children}
+    </button>
   )
 }
