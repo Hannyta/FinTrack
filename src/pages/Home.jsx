@@ -9,15 +9,25 @@ import { TransactionForm } from '../components/TransactionForm';
 
 export const Home = () => {
 
-  const [transactions, setTransactions] = useState([]);
-  const [showTransactionForm, setShowTransactionForm] = useState(false);
+  const [transactions, setTransactions] = useState(() => {
+    try{
+      const transactionsFromLocalStorage = localStorage.getItem('transactions');
+
+      return transactionsFromLocalStorage ? JSON.parse(transactionsFromLocalStorage) : initialTransactions; 
+    } catch (error) {
+      console.error('Error al leer las transacciones desde localStorage:', error);
+      return initialTransactions;
+    }
+  });
 
   useEffect(() => {
-    const transactionsFromLocalStorage = localStorage.getItem('transactions');
-    if (transactionsFromLocalStorage) {
-      setTransactions(JSON.parse(transactionsFromLocalStorage));
-    }
-  }, []);
+    localStorage.setItem(
+      'transactions', 
+      JSON.stringify(transactions)
+    );
+  }, [transactions]);
+
+  const [showTransactionForm, setShowTransactionForm] = useState(false);
 
   const handleAddTransaction = (newTransaction) => {
     setTransactions(prev => [
