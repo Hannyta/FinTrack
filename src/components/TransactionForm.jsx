@@ -28,11 +28,17 @@ export const TransactionForm = ({onAddTransaction}) => {
 
         const finalAmount = formData.type === 'expense' ? -Math.abs(formData.amount) : Math.abs(formData.amount);
     
+        const now = new Date();
+        const horas = String(now.getHours()).padStart(2, '0');
+        const minutos = String(now.getMinutes()).padStart(2, '0');
+        const segundos = String(now.getSeconds()).padStart(2, '0');
+        const fechaActual = new Date(`${formData.date}T${horas}:${minutos}:${segundos}`);
+
         const newTransaction = {
             id: Date.now(),
             title: formData.title,
             amount: finalAmount,
-            date: new Date().toISOString()
+            date: fechaActual.toISOString()
         };
 
         console.log('Nueva transacción:', newTransaction);
@@ -44,7 +50,7 @@ export const TransactionForm = ({onAddTransaction}) => {
         setFormData({
             title: '',
             amount: '',
-            type: 'income',
+            type: 'expense',
             date: ''
         });
     };

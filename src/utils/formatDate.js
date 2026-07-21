@@ -7,8 +7,8 @@ export const formatDate = (dateString) => {
         month: '2-digit', 
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'UTC'};
+        minute: '2-digit'
+    };
 
-  return date.toLocaleDateString('es-ES', options);
+  return date.toLocaleString('es-ES', options);
 }
