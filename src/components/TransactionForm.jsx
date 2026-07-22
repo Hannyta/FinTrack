@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "./Button";
 
-export const TransactionForm = ({onAddTransaction}) => {
+export const TransactionForm = ({
+    onAddTransaction,
+    onUpdateTransaction,
+    selectedTransaction
+}) => {
 
     const [formData, setFormData] = useState({
         title: '',
@@ -10,13 +14,31 @@ export const TransactionForm = ({onAddTransaction}) => {
         date: ''
     });
 
+    useEffect(() => {
+        if (selectedTransaction) {
+            setFormData({
+                title: selectedTransaction.title,
+                amount: Math.abs(selectedTransaction.amount),
+                type: selectedTransaction.amount > 0 ? 'income' : 'expense',
+                date: selectedTransaction.date.slice(0, 10)
+            });
+        } else {
+            setFormData({
+                title: '',
+                amount: '',
+                type: 'expense',
+                date: ''
+            });
+        }
+    }, [selectedTransaction]);
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData(prev => ({
             ...prev,
             [name]: value
         }));
-    }
+    };
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -34,17 +56,29 @@ export const TransactionForm = ({onAddTransaction}) => {
         const segundos = String(now.getSeconds()).padStart(2, '0');
         const fechaActual = new Date(`${formData.date}T${horas}:${minutos}:${segundos}`);
 
-        const newTransaction = {
-            id: Date.now(),
-            title: formData.title,
-            amount: finalAmount,
-            date: fechaActual.toISOString()
-        };
+        if (selectedTransaction) {
+            const updatedTransaction = {
+                ...selectedTransaction,
+                title: formData.title,
+                amount: finalAmount,
+                date: fechaActual.toISOString()
+            };
 
-        console.log('Nueva transacción:', newTransaction);
+            if (onUpdateTransaction) {
+                onUpdateTransaction(updatedTransaction);
+            }
 
-        if (onAddTransaction) {
-            onAddTransaction(newTransaction);
+        } else {
+            const newTransaction = {
+                id: Date.now(),
+                title: formData.title,
+                amount: finalAmount,
+                date: fechaActual.toISOString()
+            };
+
+            if (onAddTransaction) {
+              onAddTransaction(newTransaction);
+            }
         }
 
         setFormData({
@@ -90,7 +124,7 @@ export const TransactionForm = ({onAddTransaction}) => {
             onChange={handleChange} 
         />
        
-       <Button type="submit" text="Registrar" />
+       <Button type="submit" text="Guardar" />
     </form>
     );
 }

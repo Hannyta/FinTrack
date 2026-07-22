@@ -1,7 +1,7 @@
 import { formatDate } from '../utils/formatDate';
 import { Button } from './Button';
 
-export const TransactionItem = ({ transaction, onDeleteTransaction }) => {
+export const TransactionItem = ({ transaction, onDeleteTransaction, onEditTransaction }) => {
 
   const { id, date, title, amount } = transaction;
 
@@ -12,6 +12,7 @@ export const TransactionItem = ({ transaction, onDeleteTransaction }) => {
         ${amount.toLocaleString('es-ES' )}
       </span>
       <Button text="🗑️" onClick={() => onDeleteTransaction(id)} />
+      <Button text="✏️" onClick={() => onEditTransaction(transaction)} />
     </li>
   )
 }

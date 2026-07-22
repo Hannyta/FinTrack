@@ -11,6 +11,7 @@ export const Home = () => {
 
   const [transactions, setTransactions] = useState(() => {
     try{
+
       const transactionsFromLocalStorage = localStorage.getItem('transactions');
 
       return transactionsFromLocalStorage ? JSON.parse(transactionsFromLocalStorage) : initialTransactions; 
@@ -20,14 +21,16 @@ export const Home = () => {
     }
   });
 
+  const [showTransactionForm, setShowTransactionForm] = useState(false);
+
+  const [selectedTransaction, setSelectedTransaction] = useState(null);
+
   useEffect(() => {
     localStorage.setItem(
       'transactions', 
       JSON.stringify(transactions)
     );
   }, [transactions]);
-
-  const [showTransactionForm, setShowTransactionForm] = useState(false);
 
   const handleAddTransaction = (newTransaction) => {
     setTransactions(prev => [
@@ -42,6 +45,28 @@ export const Home = () => {
     setTransactions(prev => prev.filter(transaction => transaction.id !== id));
   };
 
+  const handleUpdateTransaction = (updatedTransaction) => {
+    setTransactions(prev => prev.map(transaction => 
+      transaction.id === updatedTransaction.id ? updatedTransaction : transaction)
+    );
+    setSelectedTransaction(null);
+    setShowTransactionForm(false);
+  };
+
+  const handleSelectEdit = (transaction) => {
+    setSelectedTransaction(transaction);
+    setShowTransactionForm(true);
+  }
+
+  const handleToggleForm = () => {
+    if (showTransactionForm) {
+      setShowTransactionForm(false);
+      setSelectedTransaction(null);
+    } else {
+      setShowTransactionForm(true);
+    }
+  };
+
   return (
     <>
       <Header />
@@ -50,19 +75,22 @@ export const Home = () => {
 
         <Summary transactions={transactions}/>
 
-        <Button onClick={() => setShowTransactionForm(prev => !prev)}>
+        <Button onClick={handleToggleForm}>
           {showTransactionForm ? 'Cerrar ✖️': 'Nueva transacción'}
         </Button>
 
         {showTransactionForm && (
            <TransactionForm 
              onAddTransaction={handleAddTransaction}
+             onUpdateTransaction={handleUpdateTransaction}
+             selectedTransaction={selectedTransaction}
            />
         )}
 
         <TransactionList 
           transactions={transactions} 
           onDeleteTransaction={handleDeleteTransaction}
+          onEditTransaction={handleSelectEdit}
         />
 
       </main>

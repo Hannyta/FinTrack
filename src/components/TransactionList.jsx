@@ -1,6 +1,6 @@
 import { TransactionItem } from './TransactionItem';
 
-export const TransactionList = ({transactions = [], onDeleteTransaction}) => {
+export const TransactionList = ({transactions = [], onDeleteTransaction, onEditTransaction}) => {
 
   return (
     <div className="transaction-list">
@@ -15,6 +15,7 @@ export const TransactionList = ({transactions = [], onDeleteTransaction}) => {
               key={transaction.id} 
               transaction={transaction} 
               onDeleteTransaction={onDeleteTransaction}
+              onEditTransaction={onEditTransaction}
             />
           ))}
         </ul>
