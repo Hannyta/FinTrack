@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "./Button";
+import '../styles/components/TransactionForm.css'
 
 export const TransactionForm = ({
     onAddTransaction,
@@ -48,7 +49,12 @@ export const TransactionForm = ({
             return;
         }
 
-        const finalAmount = formData.type === 'expense' ? -Math.abs(formData.amount) : Math.abs(formData.amount);
+        const amount = Number(formData.amount);
+
+        const finalAmount = 
+            formData.type === 'expense' 
+            ? -Math.abs(amount) 
+            : Math.abs(amount);
     
         const now = new Date();
         const horas = String(now.getHours()).padStart(2, '0');
@@ -90,41 +96,64 @@ export const TransactionForm = ({
     };
 
     return (
-    <form onSubmit={handleSubmit}>
-        <input 
-           type="text" 
-           name="title" 
-           placeholder="Título" 
-           value={formData.title} 
-           onChange={handleChange} 
-        />
-        
-        <input 
-           type="number" 
-           name="amount" 
-           placeholder="Monto" 
-           value={formData.amount} 
-           onChange={handleChange} 
-        />
-        
-        <select 
-           name="type" 
-           value={formData.type} 
-           onChange={handleChange}
-        >
-            <option value="income">Ingreso (+)</option>
-            <option value="expense">Gasto (-)</option>
-        </select>
-        
-        <input 
-            type="date" 
-            name="date" 
-            placeholder="Fecha" 
-            value={formData.date} 
-            onChange={handleChange} 
-        />
+    <form className="transaction-form" onSubmit={handleSubmit}>
+        <div className="form-group">
+            <label htmlFor="title">Título</label>
+            <input
+                id="title"
+                type="text" 
+                name="title" 
+                placeholder="Ej. pago de taxi" 
+                value={formData.title} 
+                onChange={handleChange} 
+            />
+        </div>
+
+        <div className="form-row">
+
+            <div className="form-group">
+                <label htmlFor="amount">Monto</label>
+                <input
+                    id="amount"
+                    type="number" 
+                    name="amount"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00" 
+                    value={formData.amount} 
+                    onChange={handleChange} 
+                />
+            </div>
+            
+            <div className="form-group">
+                <label htmlFor="type">Tipo</label>
+                <select 
+                    id="type"
+                    name="type" 
+                    value={formData.type} 
+                    onChange={handleChange}
+                >
+                    <option value="income">Ingreso (+)</option>
+                    <option value="expense">Gasto (-)</option>
+                </select>
+            </div>
+
+            <div className="form-group">
+                <label htmlFor="date">Fecha</label>
+                <input 
+                    id="date"
+                    type="date"
+                    name="date"
+                    value={formData.date} 
+                    onChange={handleChange}
+                />
+            </div>
+        </div>
        
-       <Button type="submit" text="Guardar" />
+       <Button 
+            type="submit" 
+            text={selectedTransaction ? "Actualizar" : "Guardar"}
+        />
     </form>
     );
-}
+};
