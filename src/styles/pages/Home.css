@@ -1,0 +1,33 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.summary-card,
+.transaction-list-card {
+  width: 100%;
+}
+
+.transaction-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.transaction-form-section > .btn {
+  align-self: flex-end;
+}
+
+@media (max-width: 768px) {
+  .home {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .transaction-form-section > .btn {
+    width: 100%;
+    align-self: stretch;
+  }
+}

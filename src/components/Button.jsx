@@ -7,6 +7,7 @@ export const Button = ({
   type = 'button',
   variant = 'primary',
   disabled = false,
+  ...props
 }) => {
   return (
     <button 
@@ -14,6 +15,7 @@ export const Button = ({
       onClick={onClick}
       type={type}
       disabled={disabled}
+      {...props}
     >
       {text || children}
     </button>

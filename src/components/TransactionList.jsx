@@ -10,7 +10,10 @@ export const TransactionList = ({
     <section className="transaction-list">
       <div className="transaction-list-header">
         <h2>Últimos movimientos</h2>
-        <span>{transactions.length} movimientos</span>
+        <span>
+          {transactions.length}{" "} 
+          {transactions.length === 1 ? "movimiento" : "movimientos"}
+        </span>
       </div>
 
       {transactions.length === 0 ? (

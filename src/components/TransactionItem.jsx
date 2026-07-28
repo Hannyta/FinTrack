@@ -16,7 +16,10 @@ export const TransactionItem = ({
         <span className='transaction-date'>
           {formatDate(date)}
         </span>
-        <h4 className='transaction-title'>
+        <h4 
+          className='transaction-title'
+          title={title}
+        >
           {title}
         </h4>
       </div>
@@ -26,19 +29,21 @@ export const TransactionItem = ({
           amount > 0 ? 'income' : 'expense'
         }`}
       >
-        ${amount.toLocaleString('es-ES')}
+        ${amount.toLocaleString('es-AR')}
       </span>
 
       <div className="transaction-actions">
         <Button
           variant="outline"
           text="✏️"
+          aria-label="Editar movimiento"
           onClick={() => onEditTransaction(transaction)}
         />
 
         <Button
           variant="danger"
           text="🗑️"
+          aria-label="Eliminar movimiento"
           onClick={() => onDeleteTransaction(id)}
         />
       </div>

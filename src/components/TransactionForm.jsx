@@ -5,7 +5,8 @@ import '../styles/components/TransactionForm.css'
 export const TransactionForm = ({
     onAddTransaction,
     onUpdateTransaction,
-    selectedTransaction
+    selectedTransaction, 
+    onClose
 }) => {
 
     const [formData, setFormData] = useState({
@@ -32,6 +33,20 @@ export const TransactionForm = ({
             });
         }
     }, [selectedTransaction]);
+
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape") {
+            onClose?.();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [onClose]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -97,6 +112,24 @@ export const TransactionForm = ({
 
     return (
     <form className="transaction-form" onSubmit={handleSubmit}>
+        <div className="form-header">
+            <h3>
+                {selectedTransaction
+                    ? "Editar movimiento"
+                    : "Nueva Transacción"
+                }
+            </h3>
+
+            <button
+                type="button"
+                className="close-btn"
+                onClick={onClose}
+                aria-label="Cerrar formulario"
+            >
+                X
+            </button>
+        </div>
+
         <div className="form-group">
             <label htmlFor="title">Título</label>
             <input

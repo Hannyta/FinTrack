@@ -6,6 +6,7 @@ import { Button } from '../components/Button';
 import { Footer } from '../components/Footer';
 import { useState, useEffect } from 'react';
 import { TransactionForm } from '../components/TransactionForm';
+import '../styles/pages/Home.css'
 
 export const Home = () => {
 
@@ -72,23 +73,32 @@ export const Home = () => {
     <>
       <Header />
 
-      <main className="container">
+      <main className="home">
 
         <section className="summary-card">
           <Summary transactions={transactions}/>
         </section>
 
-        <Button onClick={handleToggleForm}>
-          {showTransactionForm ? 'Cerrar ✖️': 'Nueva transacción'}
-        </Button>
+        <section className="transaction-form-section">
+          {!showTransactionForm && (
+            <Button onClick={handleToggleForm}>
+                + Nueva transacción
+            </Button>
+          )}
 
-        {showTransactionForm && (
-           <TransactionForm 
-             onAddTransaction={handleAddTransaction}
-             onUpdateTransaction={handleUpdateTransaction}
-             selectedTransaction={selectedTransaction}
-           />
-        )}
+          {showTransactionForm && (
+
+            <TransactionForm
+              onAddTransaction={handleAddTransaction}
+              onUpdateTransaction={handleUpdateTransaction}
+              selectedTransaction={selectedTransaction}
+              onClose={() => {
+                setShowTransactionForm(false);
+                setSelectedTransaction(null);
+              }}
+            />
+          )}
+        </section>
 
         <section className="transaction-list-card">
           <TransactionList 

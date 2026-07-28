@@ -26,14 +26,21 @@
 }
 
 .transaction-list-header span {
+  padding: .35rem .8rem;
+
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
   color: var(--text);
-  font-size: .9rem;
+  font-size: .85rem;
+  font-weight: 600;
 }
 
 .transaction-list ul {
   display: flex;
   flex-direction: column;
-  gap: .75rem;
+  gap: .55rem;
 
   margin: 0;
   padding: 0;
@@ -43,14 +50,30 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
 
   min-height: 180px;
 
-  color: var(--text);
   border: 2px dashed var(--border);
   border-radius: var(--radius);
+
+  color: var(--text);
+  background: var(--bg);
 }
 
 .empty-state p {
   margin: 0;
+  font-size: .95rem;
+}
+
+@media (max-width: 768px) {
+  .transaction-list {
+    padding: 1rem;
+  }
+
+  .transaction-list-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+  }
 }
