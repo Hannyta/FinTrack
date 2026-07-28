@@ -1,25 +1,34 @@
 import { TransactionItem } from './TransactionItem';
+import '../styles/components/TransactionList.css';
 
-export const TransactionList = ({transactions = [], onDeleteTransaction, onEditTransaction}) => {
-
+export const TransactionList = ({
+  transactions = [],
+  onDeleteTransaction,
+  onEditTransaction,
+}) => {
   return (
-    <div className="transaction-list">
-      <h4>Ultimos movimientos</h4>
+    <section className="transaction-list">
+      <div className="transaction-list-header">
+        <h2>Últimos movimientos</h2>
+        <span>{transactions.length} movimientos</span>
+      </div>
 
       {transactions.length === 0 ? (
-        <p>No hay movimientos registrados</p>
-      ):(
+        <div className="empty-state">
+          <p>No hay movimientos registrados.</p>
+        </div>
+      ) : (
         <ul>
           {transactions.map((transaction) => (
-            <TransactionItem 
-              key={transaction.id} 
-              transaction={transaction} 
+            <TransactionItem
+              key={transaction.id}
+              transaction={transaction}
               onDeleteTransaction={onDeleteTransaction}
               onEditTransaction={onEditTransaction}
             />
           ))}
         </ul>
       )}
-    </div>
-  )
+    </section>
+  );
 };
