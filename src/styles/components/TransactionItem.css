@@ -1,0 +1,58 @@
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 1rem 1.5rem;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.transaction-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, .12);
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.transaction-date {
+  font-size: .85rem;
+  color: var(--text);
+}
+
+.transaction-title {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.income {
+  color: var(--income);
+}
+
+.expense {
+  color: var(--expense);
+}
+
+.transaction-actions {
+  display: flex;
+  gap: .5rem;
+}
