@@ -63,6 +63,7 @@ export const Home = () => {
       setShowTransactionForm(false);
       setSelectedTransaction(null);
     } else {
+      setSelectedTransaction(null);
       setShowTransactionForm(true);
     }
   };
@@ -71,9 +72,11 @@ export const Home = () => {
     <>
       <Header />
 
-      <main>
+      <main className="container">
 
-        <Summary transactions={transactions}/>
+        <section className="summary-card">
+          <Summary transactions={transactions}/>
+        </section>
 
         <Button onClick={handleToggleForm}>
           {showTransactionForm ? 'Cerrar ✖️': 'Nueva transacción'}
@@ -87,11 +90,13 @@ export const Home = () => {
            />
         )}
 
-        <TransactionList 
-          transactions={transactions} 
-          onDeleteTransaction={handleDeleteTransaction}
-          onEditTransaction={handleSelectEdit}
-        />
+        <section className="transaction-list-card">
+          <TransactionList 
+            transactions={transactions} 
+            onDeleteTransaction={handleDeleteTransaction}
+            onEditTransaction={handleSelectEdit}
+          />
+        </section>
 
       </main>
 

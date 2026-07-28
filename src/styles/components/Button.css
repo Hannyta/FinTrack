@@ -1,0 +1,114 @@
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.5rem 1rem;
+
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 4px);
+
+  background-color: var(--primary);
+  color: var(--card);
+
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+    filter: .2s ease;
+}
+
+/* Hover */
+.btn:hover {
+  background-color: var(--primary-hover);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+/* Click */
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Accesibilidad */
+.btn:focus-visible {
+  outline: 3px solid rgba(30, 58, 138, 0.25);
+  outline-offset: 3px;
+}
+
+/* Deshabilitado */
+.btn:disabled {
+  background-color: var(--border);
+  color: var(--text);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ==========================
+   Variantes
+========================== */
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--card);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-success {
+  background-color: var(--income);
+  color: var(--card);
+}
+
+.btn-success:hover {
+  filter: brightness(0.95);
+}
+
+.btn-danger {
+  background-color: var(--expense);
+  color: var(--card);
+}
+
+.btn-danger:hover {
+  filter: brightness(0.95);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: var(--card);
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--primary);
+  border: none;
+  box-shadow: none;
+  padding: 0.5rem;
+}
+
+.btn-text:hover {
+  background: rgba(30, 58, 138, 0.08);
+  transform: none;
+  box-shadow: none;
+}
